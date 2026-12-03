@@ -21,7 +21,7 @@ RUN npm run build
 
 # The computer player's search, in C. Only the compiled library is copied on, so the final image
 # has no compiler; without the library the server still works, with a slower search in Python.
-FROM python:3.15-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928 AS native
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS native
 RUN apt-get update \
  && apt-get install -y --no-install-recommends gcc libc6-dev make \
  && rm -rf /var/lib/apt/lists/*
@@ -30,7 +30,7 @@ COPY native/Makefile native/aisearch.c ./
 RUN make
 
 # The server, with the built client
-FROM python:3.15-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 WORKDIR /app
 
 # Install dependencies first so they are cached between code changes
