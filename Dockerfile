@@ -1,7 +1,7 @@
 # Base images are pinned by digest so builds are repeatable; Dependabot proposes updates.
 
 # Build the client with Vite
-FROM node:26-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS client
+FROM node:26-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS client
 WORKDIR /client
 COPY client/package.json client/package-lock.json ./
 RUN npm ci
